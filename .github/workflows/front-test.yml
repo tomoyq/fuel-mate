@@ -1,0 +1,32 @@
+name: Run front test
+on: 
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  jest:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./client/fuel-mate
+
+    steps:
+      # リポジトリをチェックアウト
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      # Node.js のセットアップ
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 24
+
+      # 必要な依存関係をインストール
+      - name: Install dependencies
+        run: npm install
+
+      # テストを実行
+      - name: Run tests
+        run: npm run test
