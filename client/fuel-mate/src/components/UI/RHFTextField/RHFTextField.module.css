@@ -1,0 +1,32 @@
+.textField {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.label {
+    opacity: 0.5;
+}
+
+.input {
+    display: block;
+    width: 100%;
+	padding: 10px 15px;
+	border-radius: 10px;
+	border: 2px solid #ddd;
+	box-sizing: border-box;
+}
+
+.input:focus {
+    outline: 1px solid var(--primary-color);
+    outline-offset: 2px;
+    border: 2px solid black;
+}
+
+.errorInput {
+    border: 1px solid var(--error-color);
+}
+
+.errorLabel {
+    opacity: 1;
+    color: var(--error-color);
+}

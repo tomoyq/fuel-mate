@@ -1,14 +1,12 @@
-version: "3"
-
 services:
-  flask:
+  server:
     build: ./server/
-    container_name: flask-server
-    working_dir: /var/www/server
+    container_name: server
+    working_dir: /var/www/server/fuel-mate/
     ports:
-      - 5000:5000
+      - 8000:8000
     volumes:
-      - ./server/:/var/www/server/fuel-mate/
+      - ./server/:/var/www/server/
     env_file:
       - .env
     tty: true
@@ -18,9 +16,11 @@ services:
     working_dir: /var/www/client/fuel-mate/
     ports:
       - 3000:3000
+      - 6006:6006
     env_file:
       - .env
     volumes:
-      - ./server/:/var/www/server/
-      - ./client/:/var/www/client/
+      - ./client/:/var/www/client/fuel-mate/
     tty: true
+    environment:
+      - WATCHPACK_POLLING=true
