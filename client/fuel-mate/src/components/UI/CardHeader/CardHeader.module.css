@@ -1,0 +1,9 @@
+.title {
+    display: flex;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.paragraph {
+    padding-left: 15px;
+}
